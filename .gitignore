@@ -5,3 +5,27 @@
 tags
 node_modules
 __pycache__
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+!.env.example
+# Local backups
+*.backup
+
+# Generated files
+dist/
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Frontend dependencies and build
+node_modules/
+dist/
+
+# Local backups
+*.backup

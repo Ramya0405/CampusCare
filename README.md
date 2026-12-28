@@ -1,41 +1,69 @@
-### CampusCare
+# CampusCare – Helpdesk Management System
 
-CampusCare Helpdesk Backend
+CampusCare is a campus helpdesk application that allows students to submit support tickets and administrators to manage and resolve them.
 
-### Installation
+## Architecture
 
-You can install this app using the [bench](https://github.com/frappe/bench) CLI:
+- Frontend: React, Vite, React Router
+- Backend: Python, FastAPI, Pydantic, httpx
+- Helpdesk platform: Frappe Framework
+- Integration: Frappe REST API
+- Authentication: HMAC-SHA256 signed bearer tokens
+
+## Features
+
+### Student Portal
+- Submit support tickets.
+- Provide subject, description, email, category, and priority.
+- Receive submission feedback.
+
+### Admin Dashboard
+- Secure administrator login.
+- View and filter tickets.
+- View ticket details and history.
+- Update ticket status.
+- Require resolution notes when resolving tickets.
+
+### Ticket Workflow
+- Open
+- In Progress
+- Resolved
+
+## Project Structure
+
+- `backend/` – FastAPI backend and Frappe integration.
+- `campuscare/` – Custom Frappe application APIs.
+- `frontend/` – React frontend.
+- `AI_USAGE.md` – AI assistance disclosure.
+
+## Prerequisites
+
+- Python 3.11+
+- Node.js and npm
+- Frappe Bench with CampusCare installed.
+
+## Backend Configuration
+
+Create `backend/.env` using `backend/.env.example`.
+
+Configure:
+
+- `FRAPPE_URL`
+- `FRAPPE_API_KEY`
+- `FRAPPE_API_SECRET`
+- `ADMIN_USERNAME`
+- `ADMIN_PASSWORD`
+- `ADMIN_TOKEN_SECRET`
+
+Never commit `.env` or expose credentials.
+
+## Run Backend
+
+From the repository root:
 
 ```bash
-cd $PATH_TO_YOUR_BENCH
-bench get-app $URL_OF_THIS_REPO --branch develop
-bench install-app campuscare
-```
-
-### Contributing
-
-This app uses `pre-commit` for code formatting and linting. Please [install pre-commit](https://pre-commit.com/#installation) and enable it for this repository:
-
-```bash
-cd apps/campuscare
-pre-commit install
-```
-
-Pre-commit is configured to use the following tools for checking and formatting your code:
-
-- ruff
-- eslint
-- prettier
-- pyupgrade
-
-### CI
-
-This app can use GitHub Actions for CI. The following workflows are configured:
-
-- CI: Installs this app and runs unit tests on every push to `develop` branch.
-- Linters: Runs [Frappe Semgrep Rules](https://github.com/frappe/semgrep-rules) and [pip-audit](https://pypi.org/project/pip-audit/) on every pull request.
-
-
-### License
-
-mit
+cd backend
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+uvicorn app.main:app --host 127.0.0.1 --port 8001 --reload
