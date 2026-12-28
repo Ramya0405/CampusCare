@@ -41,7 +41,7 @@ CampusCare is a campus helpdesk application that allows students to submit suppo
 
 ## Prerequisites
 
-- Python 3.11 or later
+- Python 3.12.3 (verified)
 - Node.js and npm compatible with the installed Vite version
 - Frappe Bench
 - Frappe Helpdesk installed on your Frappe site
@@ -75,9 +75,9 @@ Configure `FRAPPE_URL`, `FRAPPE_API_KEY`, `FRAPPE_API_SECRET`, `ADMIN_USERNAME`,
 
 Start the API from the backend directory:
 
-`uvicorn app.main:app --host 127.0.0.1 --port 8001 --reload`
+`uvicorn app.main:app --host 127.0.0.1 --port 8002 --reload`
 
-API documentation: `http://127.0.0.1:8001/docs`
+API documentation: `http://127.0.0.1:8002/docs`
 
 ## Frontend Setup
 
@@ -85,7 +85,7 @@ Open another terminal from the repository root:
 
 1. Enter the frontend directory: `cd frontend`.
 2. Install dependencies: `npm ci`.
-3. Create `.env.local` with `VITE_API_BASE_URL=http://127.0.0.1:8001`.
+3. Create `.env.local` with `VITE_API_BASE_URL=http://127.0.0.1:8002`.
 4. Start the development server: `npm run dev`.
 5. Open the local URL printed by Vite, usually `http://localhost:5173`.
 
@@ -129,3 +129,50 @@ See [AI_USAGE.md](AI_USAGE.md) for the AI assistance disclosure and developer ve
 ## License
 
 This project is provided under the MIT License. See [license.txt](license.txt).
+
+## Verified Environment
+
+| Component | Version |
+|---|---|
+| Python | 3.12.3 |
+| Frappe | 15.132.1 |
+| Frappe Helpdesk | 15.3.1 |
+| CampusCare | 0.0.1 |
+
+Frappe commit: `bbf0eab21ae92782fca79434a4aea45627759115`
+
+Helpdesk commit: `4d85375e4ef6835b54c064d2e5ecef2ab6aa644b`
+
+Both use the `version-15` branch.
+
+## Loading Sample Tickets
+
+Start the FastAPI backend on port 8002. From the repository root, run:
+
+`python3 scripts/load_sample_tickets.py`
+
+The script submits fictional tickets through the CampusCare API.
+The default API URL is `http://127.0.0.1:8002`.
+Set `CAMPUSCARE_API_URL` to override it.
+
+Run the loader only once per demo site unless duplicate tickets are intended.
+
+## Manual Verification Checklist
+
+- [ ] Submit a ticket with valid details.
+- [ ] Confirm it is created in Frappe with Open status.
+- [ ] Log in to the administrator dashboard.
+- [ ] Filter tickets by status and category.
+- [ ] Open a ticket and inspect its details and history.
+- [ ] Attempt Open directly to Resolved and confirm rejection.
+- [ ] Attempt resolution without a note and confirm rejection.
+- [ ] Change Open to In Progress.
+- [ ] Resolve with a non-empty resolution note.
+- [ ] Refresh and verify the final status and history.
+- [ ] Confirm React sends ticket requests through FastAPI, not directly to Frappe.
+
+## Status and History Consistency
+
+Status updates and their corresponding history comments are written
+within the same Frappe API request. Verify both after a successful update.
+A forced history-write failure has not been independently tested.

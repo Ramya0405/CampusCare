@@ -1,16 +1,16 @@
 [
   {
-    "subject": "Unable to access student portal",
+    "subject": "Demo: Student Portal Login Issue",
     "description": "The portal displays an error when I try to log in.",
     "requester_email": "asha.student@example.com",
-    "ticket_type": "Technical Support",
+    "ticket_type": "Bug",
     "priority": "Medium"
   },
   {
-    "subject": "Request for library access",
+    "subject": "Demo: Library Access Request",
     "description": "I cannot access the digital library resources.",
     "requester_email": "kiran.student@example.com",
-    "ticket_type": "General",
+    "ticket_type": "Question",
     "priority": "Low"
   }
 ]

@@ -1,50 +1,61 @@
 # AI Usage Disclosure
 
-AI tools were used as development assistants during the CampusCare project.
-The developer made the final implementation decisions, reviewed suggested
-changes, integrated the components, and performed manual testing.
+AI tools were used as development assistants. All generated suggestions
+were reviewed, adapted where necessary, and verified by the developer.
 
-## Examples of AI Assistance
+## 1. Programming Task — Sample Ticket Loader
 
-### 1. Backend Authentication and API Protection
+**Representative prompt:**
+"Create a Python script that loads fictional tickets from a JSON file
+through the CampusCare FastAPI endpoint."
 
-AI assistance was used to discuss administrator authentication and the
-protection of ticket-management endpoints. This included reviewing the
-HMAC-SHA256 signed bearer-token approach and troubleshooting authentication
-integration between the React frontend and FastAPI backend.
+**AI assistance:**
+AI helped draft the loader and its HTTP request logic.
 
-Developer verification:
-- Tested successful administrator login.
-- Tested protected endpoints with valid authentication.
-- Tested unauthorized access and invalid credentials.
-- Verified that the frontend sends the authentication token for protected
-  requests.
+**Developer decision:**
+The initial payload used `ticket_type`. Code inspection showed that
+the FastAPI `POST /tickets` endpoint expects `category` and maps it
+to Frappe's `ticket_type`. I changed the loader to use `category`.
+I retained the API-based approach rather than writing directly to
+the Frappe database.
 
-### 2. Frontend and Backend Integration Debugging
+**Verification:**
+- Python syntax compilation passed.
+- The loader created two sample tickets through the API.
+- Both tickets were verified in Frappe with the expected categories,
+  priorities, and Open status.
 
-AI assistance was used to troubleshoot frontend API connection failures,
-including API base URL configuration, backend startup, and CORS-related
-issues during development.
+**Relevant files:**
+`scripts/load_sample_tickets.py`,
+`sample-data/demo-tickets.json`,
+`backend/app/main.py`.
 
-Developer verification:
-- Tested the backend health endpoint using curl.
-- Verified frontend and backend connectivity.
-- Tested student ticket submission from the frontend.
-- Tested administrator login and ticket management using a fresh clone.
+## 2. Non-Programming Task — Documentation and Verification Planning
 
-## Other Areas of Assistance
+**Representative prompt:**
+"Help organize the README so another developer can reproduce the
+environment and manually verify the required ticket workflow."
 
-- Discussing React, FastAPI, and Frappe architecture.
-- Reviewing API implementation and validation.
-- Troubleshooting integration errors.
-- Improving code readability and documentation.
+**AI assistance:**
+AI helped structure the environment details, setup notes,
+sample-data instructions, and manual verification checklist.
+
+**Developer decision:**
+I included the exact versions and commits verified in my local
+environment. I also documented that a forced history-write failure
+was not independently tested instead of claiming that scenario
+had been verified.
+
+**Verification:**
+- Compared documented versions with `bench version` and Git commits.
+- Checked README commands against the actual backend port and loader.
+- Ran `git diff --check` to check documentation formatting.
+
+**Relevant files:**
+`README.md`, `AI_USAGE.md`.
 
 ## Developer Responsibility
 
-The developer reviewed and modified suggested implementations, configured
-the development environment, integrated the application, and performed
-manual and API-level testing.
-
-AI-generated suggestions were not treated as a substitute for testing.
-The developer is responsible for the submitted code, its correctness,
-security, maintenance, and final submission.
+The developer reviewed and tested the application, made final
+implementation decisions, and is responsible for the submitted code,
+configuration, documentation, and verification results.
